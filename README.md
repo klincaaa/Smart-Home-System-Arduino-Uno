@@ -1,112 +1,117 @@
 # 🏠 Smart Home System (Arduino + Python)
 
-Пројекат за завршни испит из Ардуина и Python-а – имплементација система „Паметног дома“.
+Final exam project based on Arduino and Python – implementation of a Smart Home control system.
 
 ---
 
-## 📌 Опис пројекта
+## 📌 Project Description
 
-Овај пројекат представља контролни систем паметног дома који обухвата више аутоматизованих подсистема повезаних са Arduino плочом и Python апликацијом.
+This project represents a Smart Home control system that integrates multiple automated subsystems using an Arduino board and a Python application.
 
-Систем омогућава:
-- аутоматизацију кућних уређаја
-- комуникацију преко серијског порта
-- слање и примање e-mail обавештења
-- складиштење података на ThingSpeak платформи
-- даљинску контролу режима рада
-
----
-
-## ⚙️ Компоненте система
-
-### 🌡️ 1. Вентилација
-- ДЦ мотор / вентилатор + релеј
-- LM35 сензор температуре
-- Аутоматски режим:
-  - > 30°C → укључи вентилатор
-  - < 24°C → искључи вентилатор
+The system enables:
+- home automation control
+- serial communication with Arduino
+- email notifications
+- data logging to ThingSpeak platform
+- remote mode control (serial + email)
 
 ---
 
-### 💡 2. Осветљење
-- Бела LED диода + релеј
-- Фото-отпорник (LDR)
-- Аутоматски режим:
-  - < 30% светлости → LED ON
-- Подршка за ручни режим (дугме / серијска комуникација)
+## ⚙️ System Components
+
+### 🌡️ 1. Ventilation System
+- DC motor / fan controlled via relay
+- LM35 temperature sensor
+- Automatic mode:
+  - > 30°C → ventilation ON
+  - < 24°C → ventilation OFF
 
 ---
 
-### 🚶 3. Детекција покрета
-- PIR сензор
-- LED индикатор
-- Када се детектује покрет:
-  - LED светли 10 секунди (или дуже ако се покрет наставља)
-  - шаље се e-mail обавештење
-- У овом режиму осветљење се искључује
+### 💡 2. Lighting System
+- White LED + relay
+- Photoresistor (LDR)
+- Automatic mode:
+  - < 30% light → LED ON
+- Supports manual control (button / serial / email)
+- Auto mode disables when manual mode is active
 
 ---
 
-### 🚗 4. Гаражна врата
-- Ултразвучни сензор
-- Серво мотор
-- Логика:
-  - < 10 cm → врата се отварају (90°)
-  - > 10 cm → врата се затварају (0°)
+### 🚶 3. Motion Detection System
+- PIR sensor
+- LED indicator
+- Behavior:
+  - Motion detected → LED ON for 10 seconds
+  - If motion continues → LED stays ON
+  - Email notification is sent on detection
+- Disables lighting system while active
 
 ---
 
-### 🚨 5. Хитни систем
-- Дугме за хитне случајеве
-- Црвена и зелена LED диода
-- Активирањем:
-  - гасе се сви системи
-  - активира се само детекција покрета
-  - шаље се e-mail
-- Деактивација само путем e-mail поруке
+### 🚗 4. Garage Door System
+- Ultrasonic distance sensor
+- Servo motor
+- Logic:
+  - < 10 cm → door opens (90°)
+  - > 10 cm → door closes (0°)
 
 ---
 
-## 🧠 Python апликација
-
-Python скрипта омогућава:
-
-- комуникацију са Arduino уређајем
-- слање података на ThingSpeak
-- пријем података са сензора
-- чување статистике
-- дневни e-mail извештај
-
----
-
-## 📊 ThingSpeak интеграција
-
-Сваки сензор шаље податке у посебно поље:
-
-- температура
-- осветљење
-- покрети (број)
-- отварање врата (број)
+### 🚨 5. Emergency System
+- Emergency button
+- Red and green LEDs
+- When activated:
+  - all systems are disabled except motion detection
+  - red LED turns ON
+  - email notification is sent
+- Can only be deactivated via email command
+- Green LED indicates inactive state
 
 ---
 
-## 📧 E-mail функционалност
+## 🧠 Python Application
 
-Систем шаље обавештења за:
-- детекцију покрета
-- промену режима рада
-- дневни извештај
-- хитне случајеве
+The Python script handles:
 
----
-
-## 🔌 Контрола система
-
-Сви режими могу да се контролишу на три начина:
-- 📟 серијски монитор (Arduino Serial)
-- 📧 e-mail (subject команде)
-- 🧠 Python апликација
+- serial communication with Arduino
+- sending data to ThingSpeak
+- collecting sensor readings
+- storing daily statistics
+- sending daily email reports
 
 ---
 
-## 📁 Структура пројекта
+## 📊 ThingSpeak Integration
+
+Each sensor is mapped to a separate field:
+
+- temperature
+- light level
+- motion count
+- door openings count
+
+Data is continuously uploaded when readings are received.
+
+---
+
+## 📧 Email Functionality
+
+The system sends email notifications for:
+- motion detection events
+- mode changes
+- emergency activation/deactivation
+- daily summary reports
+
+---
+
+## 🔌 System Control
+
+All modes can be controlled via:
+- 📟 Serial Monitor (Arduino Serial Communication)
+- 📧 Email subject commands
+- 🧠 Python application
+
+---
+
+## 📁 Project Structure
